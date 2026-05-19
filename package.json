@@ -1,0 +1,50 @@
+{
+  "name": "turtleman",
+  "version": "0.1.0",
+  "description": "Detects forward-head posture via webcam and slides a giant turtle in from the screen corner.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "dist": "electron-builder --mac dmg",
+    "dist:universal": "electron-builder --mac dmg --x64 --arm64"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.go.turtleman",
+    "productName": "turtleman",
+    "files": [
+      "main.js",
+      "src/**/*",
+      "!**/*.map",
+      "!node_modules/ffmpeg-static/**"
+    ],
+    "asarUnpack": [
+      "src/overlay/assets/**"
+    ],
+    "mac": {
+      "category": "public.app-category.healthcare-fitness",
+      "target": [
+        { "target": "dmg", "arch": ["arm64"] }
+      ],
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "identity": null,
+      "extendInfo": {
+        "NSCameraUsageDescription": "turtleman uses the webcam to detect forward-head (turtle neck) posture and remind you to sit up straight."
+      }
+    },
+    "dmg": {
+      "title": "turtleman ${version}",
+      "contents": [
+        { "x": 130, "y": 220, "type": "file" },
+        { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+      ]
+    }
+  }
+}

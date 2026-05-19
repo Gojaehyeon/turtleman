@@ -1,0 +1,71 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#popover {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64vw;
+  max-width: 1152px;
+  aspect-ratio: 1 / 1;
+  /* Start fully off the right edge of the screen, vertically centered. */
+  transform: translate(calc(50vw + 50%), -50%);
+  opacity: 0;
+  transition:
+    transform 1900ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity    500ms ease-out;
+  filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.45));
+}
+
+#popover.visible {
+  opacity: 1;
+  /* Crawl in until the popover sits centered on the screen. */
+  transform: translate(-50%, -50%);
+  animation: bob 2.4s ease-in-out infinite 1900ms;
+}
+
+#popover.hidden {
+  opacity: 0;
+  transform: translate(calc(50vw + 50%), -50%);
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50%      { transform: translate(-50%, -52%); }
+}
+
+#src {
+  display: none;
+}
+
+#keyed {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120%);
+  background: rgba(20, 20, 20, 0.78);
+  color: #fff;
+  font-size: 15px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#hud.visible {
+  transform: translateX(-50%) translateY(0);
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>turtleman · detector</title>
+    <style>
+      body { margin: 0; background: #111; color: #eee; font-family: -apple-system, sans-serif; }
+      #wrap { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+      video, canvas { width: 100%; border-radius: 6px; }
+      #status { font-size: 12px; opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <video id="cam" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="status">initializing…</div>
+    </div>
+
+    <!-- MediaPipe Pose via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
+    <script src="./detector.js"></script>
+  </body>
+</html>
